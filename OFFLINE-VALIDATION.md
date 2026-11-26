@@ -25,7 +25,7 @@
 4. Feche e reabra o app; confirme que os registros continuam presentes.
 5. Ative modo avião e reabra o app a partir do ícone instalado.
 6. Confirme que Dashboard, Calendário, Diário, Histórico, Guia e Ajustes abrem.
-7. Crie backup com senha de pelo menos 10 caracteres.
+7. Crie um backup com um PIN de quatro dígitos. Confirme também que o aplicativo aceita uma senha mais longa e bloqueia a exportação com apenas três caracteres.
 8. Apague apenas dados de teste e importe o backup; confira que os registros retornam sem apagar registros locais já existentes.
 9. Teste senha incorreta e arquivo alterado; a importação deve falhar sem aplicar dados.
 10. Desative modo avião e confirme que os links de referência abrem.
