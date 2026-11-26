@@ -17,3 +17,5 @@ Use o gerenciador pnpm para instalar as dependências do site com o lockfile e e
 Para atualizar uma instalação que já contém o diário, o Android exige o mesmo identificador de aplicativo e um certificado de assinatura compatível. Guarde um backup criptografado antes de trocar de instalação.
 
 [Configuração do projeto](https://github.com/Miranda3000-CPU/DD) · [Execuções e artefatos](https://github.com/Miranda3000-CPU/DD/actions)
+
+O workflow restaura a chave dedicada do DD pelo segredo `ANDROID_DEBUG_KEYSTORE_BASE64`. Preserve uma cópia protegida dessa chave para futuras atualizações do APK de Giovanna. Uma instalação assinada por uma chave temporária do projeto anterior exige transferência por backup para a nova instalação.
