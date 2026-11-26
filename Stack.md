@@ -22,3 +22,9 @@ Para atualizar uma instalação que já contém o diário, o Android exige o mes
 [Configuração do projeto](https://github.com/Miranda3000-CPU/DD) · [Execuções e artefatos](https://github.com/Miranda3000-CPU/DD/actions)
 
 O workflow restaura a chave dedicada do DD pelo segredo `ANDROID_DEBUG_KEYSTORE_BASE64`. Preserve uma cópia protegida dessa chave para futuras atualizações do APK de Giovanna. Uma instalação assinada por uma chave temporária do projeto anterior exige transferência por backup para a nova instalação.
+
+## Personagem 3D
+
+O arquivo reutilizável inclui o clipe de respiração `Luteal_Breath` e controles de cabeça, olhos, sorriso, braços e antebraços. A cena do Dashboard anima esses controles ao receber `calculations.currentPhase` e `calculations.cycleDay`. O modelo pode ser recriado com Python 3, Pillow e `python3 tools/build_avatar.py`.
+
+[Baixar o GLB](https://raw.githubusercontent.com/Miranda3000-CPU/DD/main/src/assets/avatar/giovanna.glb) · [Ver o Dashboard em tela de celular](https://raw.githubusercontent.com/wiki/Miranda3000-CPU/DD/screenshots/avatar-dashboard.png)
