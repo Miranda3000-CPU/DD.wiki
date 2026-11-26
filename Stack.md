@@ -3,7 +3,7 @@
 | Camada | Implementação |
 | --- | --- |
 | Interface | React e TypeScript em `src/`, com Vite, Tailwind CSS, componentes Radix e ícones Lucide. |
-| Avatar de Giovanna | O Dashboard desenha um único modelo GLB local com Three.js e WebGL 2. A cena usa a fase estimada pelo diário para animar a personagem. O service worker inclui o modelo e o renderizador no cache offline. |
+| Avatar de Giovanna | O Dashboard e o Calendário reutilizam `CycleAvatar`, que consome `calculations.currentPhase` e mostra quadros WebP originais, preparados localmente em `public/avatar/`. Animações CSS leves dão respiração, movimento de fase e resposta ao toque; os cinco quadros são incluídos no cache offline. |
 | PWA | Service worker e Workbox armazenam recursos para uso offline após a primeira abertura online. |
 | Dados | Dexie sobre IndexedDB mantém os registros no dispositivo. O backup local usa PBKDF2 e AES-GCM. |
 | Android | O projeto Gradle Kotlin DSL em `android/` gera o APK. A WebView abre https://dd.jeielmiranda.com.br e o AndroidX WebKit conecta a origem autorizada ao código Kotlin. |
@@ -23,8 +23,8 @@ Para atualizar uma instalação que já contém o diário, o Android exige o mes
 
 O workflow restaura a chave dedicada do DD pelo segredo `ANDROID_DEBUG_KEYSTORE_BASE64`. Preserve uma cópia protegida dessa chave para futuras atualizações do APK de Giovanna. Uma instalação assinada por uma chave temporária do projeto anterior exige transferência por backup para a nova instalação.
 
-## Personagem 3D
+## Avatar animado por quadros
 
-O arquivo reutilizável inclui o clipe de respiração `Luteal_Breath` e controles de cabeça, olhos, sorriso, braços e antebraços. A cena do Dashboard anima esses controles ao receber `calculations.currentPhase` e `calculations.cycleDay`. O modelo pode ser recriado com Python 3, Pillow e `python3 tools/build_avatar.py`.
+Os quadros de fase e a pose de interação foram gerados a partir da referência visual da personagem e armazenados em `scripts/assets/`. `python3 scripts/process-avatar-frames.py` remove o fundo de chroma e otimiza os resultados como WebP em `public/avatar/`. O mesmo conjunto de quadros é usado no Dashboard e no Calendário. Nenhum recurso externo é necessário para exibir ou animar o avatar depois que o service worker fizer o cache. O modelo GLB continua disponível em `src/assets/avatar/giovanna.glb` como recurso de origem, mas não é usado pelo avatar das telas.
 
 [Baixar o GLB](https://raw.githubusercontent.com/Miranda3000-CPU/DD/main/src/assets/avatar/giovanna.glb) · [Ver o Dashboard em tela de celular](https://raw.githubusercontent.com/wiki/Miranda3000-CPU/DD/screenshots/avatar-dashboard.png)
