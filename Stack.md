@@ -3,6 +3,7 @@
 | Camada | Implementação |
 | --- | --- |
 | Interface | React e TypeScript em `src/`, com Vite, Tailwind CSS, componentes Radix e ícones Lucide. |
+| Avatar de Giovanna | O Dashboard desenha um único modelo GLB local com Three.js e WebGL 2. A cena usa a fase estimada pelo diário para animar a personagem. O service worker inclui o modelo e o renderizador no cache offline. |
 | PWA | Service worker e Workbox armazenam recursos para uso offline após a primeira abertura online. |
 | Dados | Dexie sobre IndexedDB mantém os registros no dispositivo. O backup local usa PBKDF2 e AES-GCM. |
 | Android | O projeto Gradle Kotlin DSL em `android/` gera o APK. A WebView abre https://dd.jeielmiranda.com.br e o AndroidX WebKit conecta a origem autorizada ao código Kotlin. |
