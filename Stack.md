@@ -10,9 +10,11 @@
 | Compatibilidade | A migração dos registros antigos lê a base Room local. Chrome e WebView têm armazenamentos distintos. Para transferir registros entre eles, exporte o backup criptografado e importe-o no destino. |
 | Qualidade | Prettier verifica formato, ESLint verifica o código web e TypeScript confere tipos. O Gradle executa os testes Android. A configuração reproduzível fica em `.github/workflows/`. |
 
+Os testes Android usam JUnit e Robolectric. No site, o executor de testes do Node verifica a ponte com o APK e a importação de um backup Android criptografado em um IndexedDB de teste.
+
 ## Build e atualização
 
-Use o gerenciador pnpm para instalar as dependências do site com o lockfile e execute `pnpm build`. Para compilar o APK, use JDK 17, instale o SDK solicitado em `android/app/build.gradle.kts` e rode `./gradlew :app:testDebugUnitTest :app:assembleDebug` a partir de `android/`.
+Use o gerenciador pnpm para instalar as dependências do site com o lockfile e execute `pnpm build`. Para compilar o APK, use JDK 17 e instale a plataforma Android SDK 37.0 (API mínima 26, API alvo 37) e rode `./gradlew :app:testDebugUnitTest :app:assembleDebug` a partir de `android/`.
 
 Para atualizar uma instalação que já contém o diário, o Android exige o mesmo identificador de aplicativo e um certificado de assinatura compatível. Guarde um backup criptografado antes de trocar de instalação.
 
