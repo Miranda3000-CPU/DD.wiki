@@ -4,7 +4,7 @@
 
 O endereço oficial `https://dd.jeielmiranda.com.br/` é a aplicação principal do DD. O site mantém as telas, navegação, regras de ciclo, validações, armazenamento IndexedDB e experiência PWA. O APK Android é um contêiner WebView para esse mesmo site, com uma ponte restrita para recursos do sistema operacional.
 
-Não existe uma segunda implementação de telas ou regras de negócio no APK. A interface Compose anterior deixa de ser o ponto de entrada, mas os componentes e o banco Room são mantidos durante a transição para permitir migração e rollback.
+A WebView apresenta as telas do diário. O aplicativo preserva o leitor do banco Room para migrar os registros das instalações anteriores.
 
 ## Responsabilidades
 
@@ -27,7 +27,8 @@ A ponte não usa `addJavascriptInterface`. As operações são identificadas por
 - `requestNotificationPermission`: solicita a permissão Android em contexto de ação do usuário.
 - `setNotificationsEnabled` e `setDailyReminder`: mantém a configuração web e o agendamento Android coerentes.
 - `showNotification`: apresenta uma notificação pelo sistema Android.
-- `saveFile`: grava o backup web por meio do Storage Access Framework.
+- `saveFile` grava o backup e `selectBackupFile` abre o seletor de documentos para importação.
+- `scheduleCyclePrediction` atualiza o lembrete da previsão de ciclo.
 
 No navegador comum, o site continua usando Notification API, Service Worker e download de arquivo. Não é necessário detectar ou instalar um APK para usar o PWA.
 

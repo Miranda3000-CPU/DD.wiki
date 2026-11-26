@@ -13,7 +13,7 @@
 - A primeira abertura/instalação requer conexão e origem segura (HTTPS ou localhost) para baixar os arquivos e instalar o service worker.
 - Links externos para artigos científicos só abrem com conexão.
 - Notificações em PWA dependem do navegador, permissões e políticas do sistema operacional; não são garantidas em segundo plano em todos os dispositivos.
-- O backup web `.ddwebbackup` é distinto do backup Android `.ddbackup`. Não importar um formato no outro.
+- O backup web `.ddwebbackup` é distinto do backup Android `.ddbackup`. O importador do diário unificado aceita os dois formatos.
 - Os dados IndexedDB são locais ao perfil/navegador. Limpar dados do site pode apagá-los; exporte backups regularmente.
 - Nenhuma previsão de ciclo ou janela fértil é confirmação clínica ou método contraceptivo.
 
