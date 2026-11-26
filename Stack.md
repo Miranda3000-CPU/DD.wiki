@@ -15,7 +15,7 @@ Os testes Android usam JUnit e Robolectric. No site, o executor de testes do Nod
 
 ## Build e atualização
 
-Use o gerenciador pnpm para instalar as dependências do site com o lockfile e execute `pnpm build`. Para compilar o APK, use JDK 17 e instale a plataforma Android SDK 37.0 (API mínima 26, API alvo 37) e rode `./gradlew :app:testDebugUnitTest :app:assembleDebug` a partir de `android/`.
+Use o gerenciador pnpm para instalar as dependências do site com o lockfile e execute `pnpm build`. Para compilar o APK, use JDK 17, Android Gradle Plugin 9.5.3, Kotlin Gradle Plugin 2.4.20, Gradle 9.9.2 e Android SDK 37.0 (API mínima 26, API alvo 37), e rode `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug` a partir de `android/`.
 
 Para atualizar uma instalação que já contém o diário, o Android exige o mesmo identificador de aplicativo e um certificado de assinatura compatível. Guarde um backup criptografado antes de trocar de instalação.
 
