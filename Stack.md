@@ -1,0 +1,19 @@
+# Stack do Diário Dela
+
+| Camada | Implementação |
+| --- | --- |
+| Interface | React e TypeScript em `src/`, com Vite, Tailwind CSS, componentes Radix e ícones Lucide. |
+| PWA | Service worker e Workbox armazenam recursos para uso offline após a primeira abertura online. |
+| Dados | Dexie sobre IndexedDB mantém os registros no dispositivo. O backup local usa PBKDF2 e AES-GCM. |
+| Android | O projeto Gradle Kotlin DSL em `android/` gera o APK. A WebView abre https://dd.jeielmiranda.com.br e o AndroidX WebKit conecta a origem autorizada ao código Kotlin. |
+| Integração com o sistema | O APK intermedeia notificações e lembretes. O seletor de documentos do Android permite que Giovanna escolha arquivos de backup. |
+| Compatibilidade | A migração dos registros antigos lê a base Room local. Chrome e WebView têm armazenamentos distintos. Para transferir registros entre eles, exporte o backup criptografado e importe-o no destino. |
+| Qualidade | Prettier verifica formato, ESLint verifica o código web e TypeScript confere tipos. O Gradle executa os testes Android. A configuração reproduzível fica em `.github/workflows/`. |
+
+## Build e atualização
+
+Use o gerenciador pnpm para instalar as dependências do site com o lockfile e execute `pnpm build`. Para compilar o APK, use JDK 17, instale o SDK solicitado em `android/app/build.gradle.kts` e rode `./gradlew :app:testDebugUnitTest :app:assembleDebug` a partir de `android/`.
+
+Para atualizar uma instalação que já contém o diário, o Android exige o mesmo identificador de aplicativo e um certificado de assinatura compatível. Guarde um backup criptografado antes de trocar de instalação.
+
+[Configuração do projeto](https://github.com/Miranda3000-CPU/DD) · [Execuções e artefatos](https://github.com/Miranda3000-CPU/DD/actions)
